@@ -5,17 +5,15 @@
   <meta charset="UTF-8" />
   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AAditi Study Center - Dashboard</title>
+  <title>AAditi Study Centre - Dashboard</title>
   <link rel="stylesheet" href="../CSS/Dashbord.css" />
 </head>
-
 <body>
-
 
   <nav class="navbar">
     <div class="nav-container">
 
-      <a href="#" class="logo">Aditi Study Center</a>
+      <a href="#" class="logo">Aditi Study Centre</a>
 
       <ul class="nav-menu" id="navMenu">
         <li><a href="../index.html" class="nav-link">Home</a></li>
@@ -23,12 +21,12 @@
         <li><a href="#footer" tabindex="3" id="contact-link" class="nav-link">Contact</a></li>
         <li id="loginBtn"><a class="nav-link" onclick="handleLogin()">Login</a></li>
         <li id="signupBtn"><a class="nav-link" onclick="openSignup()">Signup</a></li>
-        <li id="dashboardBtn" style="display: none;"><a href="Dashboard.html" class="nav-link"
-            class="btn">Dashboard</a></li>
+        <li id="dashboardBtn" style="display: none;"><a href="Dashboard.html" class="nav-link" class="btn">Dashboard</a>
+        </li>
         <li id="logoutBtn" style="display: none;"><a href="#" class="nav-link" onclick="handleLogout()"
             class="btn">Logout</a></li>
       </ul>
-      
+
       <!-- Mobile Menu Toggle -->
       <div class="menu-toggle " id="mobile-menu">
         <span></span>
@@ -38,8 +36,8 @@
 
     </div>
   </nav>
-
-
+  
+<!-- Dashboard Content -->
   <div class="dashboard-container">
 
     <div class="welcome-section" id="usernameDisplay">
@@ -61,7 +59,6 @@
 
     <div id="editProfileModal" class=" hide"></div>
 
-
     <div class="dashboard-card schedule-list">
       <h3>Your Study Schedule</h3>
       <ul>
@@ -72,19 +69,27 @@
             PM</span> </li>
 
       </ul>
-      <button  onclick="openSchedule('batchModal')">View Full Schedule</button>
+      <button onclick="openSchedule('batchModal')">View Full Schedule</button>
     </div>
 
     <div id="viewFullSchedule" class="hide"></div>
 
     <div class="dashboard-card resources-list">
       <h3>Study Resources</h3>
-      <ul>
-        <li><i class="fas fa-file-pdf"></i> <a href="#">Mathematics Notes - Chapter 1</a></li>
-        <li><i class="fas fa-file-pdf"></i> <a href="#">Physics Lab Manual</a></li>
-        <li><i class="fas fa-file-pdf"></i> <a href="#">Study Tips PDF</a></li>
-      </ul>
-      <button onclick="openAllResources()">View All Resources</button>
+
+      <table id="resourceTable">
+        <thead>
+          <tr>
+            <th>Subject</th>
+            <th>File Name</th>
+            <th>Download</th>
+          </tr>
+        </thead>
+        <tbody id="resourceBody">
+        </tbody>
+      </table>
+
+      <button onclick="loadAllResources()">Refresh</button>
     </div>
 
     <div id="Resources" class="hide"></div>
@@ -95,7 +100,7 @@
         <li><i class="fas fa-money-check-alt">
 
           </i> <strong>Status:</strong> <span class="status paid">[Payment Status]</span>
-         
+
         </li>
         <li><i class="fas fa-history"></i> <a href="#" onclick="openPaymentHistory()">Last Payment: [Last Payment
             Date]</a></li>
@@ -105,31 +110,27 @@
       <button onclick="openpaymentfrom()">Make Payment</button>
       <button onclick="openPaymentHistory()">View Payment History</button>
     </div>
-    
 
     <div id="paymentContenair" class="hide"></div>
 
-     
     <div class="dashboard-card Attendace-service">
       <h3 id="batchFee">Attendance Service</h3>
 
-    <table class="attendance-table">
-  <thead>
-    <tr>
-      <th>User ID</th>
-      <th>Date</th>
-      <th>IN Time</th>
-      <th> OUT Time</th>
-      <th>S </th>
-    </tr>
-  </thead>
-  <tbody id="attendanceTable"></tbody>
-</table>
+      <table class="attendance-table">
+        <thead>
+          <tr>
+            <th>machine id</th>
+            <th>Date</th>
+            <th>Timing</th>
+            <th>IN/OUT</th>
+          </tr>
+        </thead>
+        <tbody id="attendanceTable"></tbody>
+      </table>
 
-</div>
+    </div>
 
   </div>
-
 
   <!-- Contact Info -->
   <footer id="footer">
@@ -157,7 +158,7 @@
       </div>
 
       <div>
-    
+
         <img src="../image/placeholder.png" alt="Location Icon" style="width:35px; height:35px;">
         <h4>OFFICE LOCATION</h4>
         <p>25, Ravindra Nagar, Near Tilak Nagar, Behind Kandharkar Hospital, Aurangabad 431005.</p>
@@ -167,18 +168,85 @@
         <img src="../image/social.png" alt="SOCIAL Icon" style="width:35px; height:35px;">
 
         <h4>SOCIAL MEDIA</h4>
-        <p><span> <img src="../image/instagram.png" alt="" style="width:15px; height:15px;"> </span> aaditi_study_centre
+        <p><span> <img src="../image/instagram.png" alt="" style="width:15px; height:15px;"> </span>
+          aaditi_study_centre
         </p>
         <p><span> <img src="../image/fb.png" alt="" style="width:15px; height:15px;"> </span> aaditi_study_centre</p>
       </div>
     </div>
   </footer>
 
-  <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+  <script>
+    
+ const BASE_URL = "http://localhost:8080";
+
+async function loadAllResources() {
+
+    try {
+
+        const res = await fetch(BASE_URL + "/api/materials/all");
+        const data = await res.json();
+
+        let rows = "";
+
+        data.forEach(item => {
+
+            const fileName = encodeURIComponent(item.fileName);
+
+            rows += `
+                <tr>
+                    <td>${item.subject}</td>
+                    <td>${item.fileName}</td>
+
+                   
+
+                    <td>
+                        <a href="${BASE_URL}/api/materials/download/${fileName}">
+                            Download
+                        </a>
+                    </td>
+                </tr>
+            `;
+        });
+
+        document.getElementById("resourceBody").innerHTML = rows;
+
+    } catch (error) {
+        console.error("Error loading resources:", error);
+    }
+    window.onload = loadAllResources;
+}
+
+
+
+const studentId = localStorage.getItem("studentId");
+
+fetch(`http://localhost:8080/api/machine/student/${studentId}/attendance`)
+.then(response => response.json())
+.then(data => {
+
+    let rows = "";
+
+    data.forEach(a => {
+
+        rows += `
+        <tr>
+            <td>${a.machineUserId}</td>
+            <td>${a.attendanceDate}</td>
+            <td>${a.attendanceTime}</td>
+            <td>${a.status}</td>
+        </tr>
+        `;
+    });
+
+    document.getElementById("attendanceTable").innerHTML = rows;
+
+})
+.catch(error => {
+    console.error(error);
+});
+  </script>
 
   <script src="../JS/registration.js"></script>
-
-
 </body>
-
 </html>

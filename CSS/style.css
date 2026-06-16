@@ -102,7 +102,7 @@ body {
   position: relative;
   background:
     
-    linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url("https://rajesh-gahilod1435.github.io/Aditi-study-center-frontend/image/background.avif") center/cover no-repeat;
+    linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url("/image/background.avif") center/cover no-repeat;
   /* no-repeat center center fixed; */
   background-size: cover;
 }
@@ -134,19 +134,19 @@ body {
 
 }
 .Card01_Img {
-  background-image: url("https://rajesh-gahilod1435.github.io/Aditi-study-center-frontend/image/room-interior-design.jpg");
+  background-image: url("/image/room-interior-design.jpg");
   background-size: cover;
   background-position: center;
 }
 
 .Card02_Img {
-  background-image: url("https://rajesh-gahilod1435.github.io/Aditi-study-center-frontend/image/Discasion.jpeg");
+  background-image: url("/image/Discasion.jpeg");
   background-size: cover;
   background-position: center;
 }
 
 .Card03_Img {
-  background-image: url("https://rajesh-gahilod1435.github.io/Aditi-study-center-frontend/image/Canteen.jpeg");
+  background-image: url("/image/Canteen.jpeg");
   background-size: cover;
   background-position: center;
 }

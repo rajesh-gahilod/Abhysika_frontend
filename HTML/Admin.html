@@ -1,42 +1,40 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Aditi Study Center - Admin Dashboard</title>
+    <title>Aditi Study Centre - Admin Dashboard</title>
     <link rel="stylesheet" href="../CSS/Admin.css">
 </head>
 <body>
-   
 
+    <nav class="navbar">
+        <div class="nav-container">
+            <!-- Logo -->
 
-  <nav class="navbar">
-    <div class="nav-container">
-      <!-- Logo -->
+            <a href="#" class="logo">Aditi Study Centre</a>
+            <!-- Navigation Links -->
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="../index.html" class="nav-link">Home</a></li>
+                <li onclick="aboutFunc()"><a href="../HTML/About.html" class="nav-link">About</a></li>
+                <li><a href="#footer" tabindex="3" id="contact-link" class="nav-link">Contact</a></li>
 
-      <a href="#" class="logo">Aditi Study Center</a>
-      <!-- Navigation Links -->
-      <ul class="nav-menu" id="navMenu">
-        <li><a href="../index.html" class="nav-link">Home</a></li>
-        <li onclick="aboutFunc()"><a href="../HTML/About.html" class="nav-link">About</a></li>
-        <li><a href="#footer" tabindex="3" id="contact-link" class="nav-link">Contact</a></li>
+                <li id="Admin_dashboardBtn" class="nav-link"><a class="nav-link" href="../HTML/Admin.html"
+                        class="btn ">Admin Dashboard</a></li>
 
-            <li id="Admin_dashboardBtn" class="nav-link"><a class="nav-link"  href="../HTML/Admin.html" 
-            class="btn ">Admin Dashboard</a></li>
+                <li id="logoutBtn"><a href="#" class="nav-link" onclick="handleLogout()" class="btn hidden">Logout</a>
+                </li>
+            </ul>
+            <!-- Mobile Menu Toggle -->
+            <div class="menu-toggle" id="mobile-menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
 
-        <li id="logoutBtn" ><a href="#" class="nav-link" onclick="handleLogout()"
-            class="btn hidden">Logout</a></li>
-      </ul>
-      <!-- Mobile Menu Toggle -->
-      <div class="menu-toggle" id="mobile-menu">
-        <span></span>
-        <span></span>
-        <span></span>
-      </div>
-
-    </div>
-  </nav>
-
+        </div>
+    </nav>
 
     <div class="dashboard">
         <!-- KPI Cards -->
@@ -61,156 +59,99 @@
 
         <div class="formContainer" id="formContainer"></div>
 
+        <!-- Students Section -->
+        <h2 class="section-title">Students</h2>
+        <div class="search-container">
+            <input type="text" id="studentSearch" placeholder="Search by name or batch..."
+                onkeyup="searchTable('studentTable', this.value)">
+        </div>
+        <div class="Studentcontenair">
+            <table id="studentTable">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Batch</th>
+                        <th>Contact</th>
+                        <th>Fees Status</th>
+                        <th>Actions</th>
+                        <th>Attendance</th>
+                    </tr>
+                </thead>
+                <tbody id="tableBody">
+                    <!-- rows here -->
+                </tbody>
 
-       
+            </table>
+        </div>
 
+        <!-- Batches Section -->
+        <h2 class="section-title">Batches</h2>
+        <div class="Studentcontenair">
+            <table id="BatchTable">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Batch Name</th>
+                        <th>Timing</th>
+                        <th>Strength</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- rows here -->
+                </tbody>
+            </table>
+        </div>
 
+        <h2 class="section-title">Recent Study Material</h2>
 
+        <div class="Studentcontenair">
+            <table id="studyMaterialTable">
+                <thead>
+                    <tr>
+                        <th>File Name</th>
+                        <th>Subject</th>
+                        <th>Uploaded By</th>
+                        <th>Date</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
 
+                <tbody id="studyMaterialBody"></tbody>
+            </table>
+        </div>
 
+        <h2 class="section-title">Upcoming Special Days / Events</h2>
+        <div class="Studentcontenair">
 
-<!-- Students Section -->
-<h2 class="section-title">Students</h2>
-<div class="search-container">
-    <input type="text" id="studentSearch" placeholder="Search by name or batch..." onkeyup="searchTable('studentTable', this.value)">
-</div>
-<div class="Studentcontenair">
-    <table id="studentTable">
-        <thead>
-            <tr>
-                <th>ID</th>
-                <th>Name</th>
-                <th>Batch</th>
-                <th>Contact</th>
-                <th>Fees Status</th>
-                <th>Actions</th>
-            </tr>
-        </thead>
-        <tbody id="tableBody">
-            <!-- rows here -->
-        </tbody>
-    </table>
-</div>
-
-
-<!-- Batches Section -->
-<h2 class="section-title">Batches</h2>
-<div class="Studentcontenair">
-    <table id="BatchTable">
-        <thead>
-            <tr>
-                <th>ID</th>
-                <th>Batch Name</th>
-                <th>Subject</th>
-                <th>Timing</th>
-                <th>Strength</th>
-                <th>Status</th>
-            </tr>
-        </thead>
-        <tbody>
-            <!-- rows here -->
-        </tbody>
-    </table>
-</div>
-
-
-<!-- Recent Study Material -->
-<h2 class="section-title">Recent Study Material</h2>
-<div class="Studentcontenair">
-    <table id="studyMaterialTable">
-        <thead>
-            <tr>
-                <th>File Name</th>
-                <th>Subject</th>
-                <th>Uploaded By</th>
-                <th>Date</th>
-                <th>Action</th>
-            </tr>
-        </thead>
-        <tbody>
-            <tr>
-                <td>NEET_2026_Physics_Notes.pdf</td>
-                <td>Physics</td>
-                <td>Prof. Anil</td>
-                <td>22 Jan 2026</td>
-                <!-- <td><button class="btn">Download</button></td> -->
-            </tr>
-            <tr>
-                <td>Maths_Chapter_5_Video.mp4</td>
-                <td>Mathematics</td>
-                <td>Prof. Sneha</td>
-                <td>20 Jan 2026</td>
-                <!-- <td><button class="btn">Download</button></td> -->
-            </tr>
-            <tr>
-                <td>Maths_Chapter_5_Video.mp4</td>
-                <td>Mathematics</td>
-                <td>Prof. Sneha</td>
-                <td>20 Jan 2026</td>
-                <!-- <td><button class="btn">Download</button></td> -->
-            </tr>
-            <tr>
-                <td>Maths_Chapter_5_Video.mp4</td>
-                <td>Mathematics</td>
-                <td>Prof. Sneha</td>
-                <td>20 Jan 2026</td>
-                <!-- <td><button class="btn">Download</button></td> -->
-            </tr>
-        </tbody>
-    </table>
-</div>
-
-
-<!-- Upcoming Special Days / Events -->
-<h2 class="section-title">Upcoming Special Days / Events</h2>
-<div class="Studentcontenair">
-    <table id="eventsTable">
-        <thead>
-            <tr>
-                <th>Date</th>
-                <th>Event</th>
-                <th>Description</th>
-            </tr>
-        </thead>
-        <tbody>
-            <tr>
-                <td>26 Jan 2026</td>
-                <td>Republic Day</td>
-                <td>Holiday - No classes</td>
-            </tr>
-            <tr>
-                <td>28 Jan 2026</td>
-                <td>Unit Test 3</td>
-                <td>Physics & Chemistry - Batch A1 & A2</td>
-            </tr>
-            <tr>
-                <td>30 Jan 2026</td>
-                <td>Parent Meeting</td>
-                <td>Evening session for 11th batches</td>
-            </tr>
-        </tbody>
-    </table>
-</div>
-
-
-
-
-
-
+            <table id="eventsTable">
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Event</th>
+                        <th>Description</th>
+                    </tr>
+                </thead>
+                <tbody id="eventsBody">
+                </tbody>
+            </table>
+        </div>
 
         <!-- Add Buttons -->
         <div style="margin-top: 2rem; text-align: center;">
-            <button class="btn" onclick="AddStudent()" >+ Add New Student</button>
-            <button class="btn" >+ Add New Batch</button>
+            <button class="btn" onclick="AddStudent()">+ Add New Student</button>
+            <button class="btn">+ Add New Batch</button>
             <button onclick="openForm()" class="btn">+ Batch Update</button>
             <button class="btn" onclick="studyMaterial()">+ Upload Study Material</button>
             <button class="btn" onclick="addSpecialEvent()">+ Add Special Event</button>
-            
+
         </div>
 
     </div>
 
     <div id="addFroms" class="hide"></div>
+    <div id="attendancePopup" class="hide" class="attendance-popup-overlay"></div>
 
     <script src="../JS/Admin.js"></script>
 

@@ -134,6 +134,80 @@ table {
     box-shadow: 0 8px 30px rgba(0,0,0,0.3);
 }
 
+
+
+/* Overlay */
+.attendance-popup-overlay{
+    display:none;
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.6);
+    z-index:9999;
+}
+
+/* Popup Box */
+.attendance-popup-box{
+    width:80%;
+    max-width:1000px;
+    background:#fff;
+    margin:40px auto;
+    padding:20px;
+    border-radius:10px;
+    max-height:85vh;
+    overflow-y:auto;
+        position: fixed;
+    left: 224px;
+    top: 100px;
+    color: black;
+}
+
+/* Close Button */
+.attendance-close-btn{
+    float:right;
+    font-size:30px;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+/* Attendance Table */
+.attendance-details-table{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:20px;
+}
+
+.attendance-details-table th{
+    background:#1e293b;
+    color:white;
+    padding:12px;
+    text-align:center;
+}
+
+.attendance-details-table td{
+    border:1px solid #ddd;
+    padding:10px;
+    text-align:center;
+}
+
+.attendance-details-table tr:nth-child(even){
+    background:#f8f9fa;
+}
+
+#studyMaterialBody a {
+    color: blue;
+    text-decoration: none;
+}
+
+#studyMaterialBody a:visited {
+    color: red;
+}
+
+
+
+
 th, td {
     padding: 1rem;
     text-align: left;
@@ -185,13 +259,21 @@ tr:hover {
     flex-wrap: wrap;
 }
 
+.eventDate{
+    padding: 0.8rem;
+    border: 1px solid rgba(21, 19, 19, 0.096);
+    border-radius: 8px;
+    background: rgba(255,255,255,0.1);
+    /* color: #e0e0e0; */
+}
+
 input[type="text"] {
     flex: 1;
     padding: 0.8rem;
     border: 1px solid rgba(255,255,255,0.2);
     border-radius: 8px;
     background: rgba(255,255,255,0.1);
-    color: #e0e0e0;
+    /* color: #e0e0e0; */
 }
 
 input[type="text"]::placeholder {
@@ -284,7 +366,19 @@ button[type="submit"],
     font-weight: 600;
     cursor: pointer;
     transition: all 0.25s;
+        margin-top: 5px;
 }
+
+.eventDescription{
+    padding: 0.8rem;
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 8px;
+    background: rgba(255,255,255,0.1);
+    overflow: auto;
+
+}
+
+
 
 button[type="submit"]:hover,
 .btn-submit:hover {
